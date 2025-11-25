@@ -1,0 +1,77 @@
+/* ===========================================================
+   CHECKBOX.CSS
+   Estilos do checkbox customizado de termos:
+   - Layout da linha (ícone + texto)
+   - Ícones diferentes para default, hover e checked
+   - Input invisível cobrindo a área clicável
+   =========================================================== */
+
+
+/* -----------------------------------------------------------
+   1. TERMS-WRAPPER
+   Container do checkbox + texto dos termos.
+   ----------------------------------------------------------- */
+.terms-wrapper {
+    margin-top: 3rem;       /* Espaço acima da seção de termos */
+    display: flex;          /* Coloca checkbox e texto lado a lado */
+    gap: .75rem;            /* Espaço entre ícone e texto */
+    align-items: flex-start;/* Alinha topo do texto com o ícone */
+
+    /* Destaque nas partes em <strong> dentro do texto */
+    & strong {
+        font-weight: 500;
+        color: var(--text-highlight);
+    }
+}
+
+
+/* -----------------------------------------------------------
+   2. CHECKBOX-WRAPPER
+   Container da lógica visual do checkbox:
+   - input invisível
+   - ícone customizado
+   - estados: hover, focus, checked
+   ----------------------------------------------------------- */
+.checkbox-wrapper {
+    position: relative; /* Necessário para posicionar o input absoluto */
+
+
+    /* 2.1 INPUT TYPE CHECKBOX */
+    & [type="checkbox"] {
+        all: unset;     /* Remove estilo padrão do checkbox nativo */
+        position: absolute;
+        inset: 0;       /* Ocupa toda a área do wrapper */
+        /* Fica invisível visualmente, mas continua clicável e acessível */
+    }
+
+
+    /* 2.2 ÍCONE VISUAL DO CHECKBOX */
+    .checkbox-image {
+        flex: 0 0 1.5rem; /* Largura fixa de 1.5rem */
+        height: 1.5rem;
+
+        background-image: url(../../assets/icons/checkbox-default.svg);
+        /* Ícone padrão (não marcado) */
+    }
+
+
+    /* 2.3 ESTADO DE HOVER E FOCUS
+           Quando o usuário passa o mouse ou o input recebe foco,
+           troca para um ícone de hover.
+    */
+    &:hover,
+    &:focus-within {
+        .checkbox-image {
+            background-image: url(../../assets/icons/checkbox-hover.svg);
+        }
+    }
+
+
+    /* 2.4 ESTADO CHECKED
+           Quando o input interno estiver marcado (:checked),
+           muda o ícone para o estado de selecionado.
+    */
+    &:has(:checked) .checkbox-image {
+        background-image: url(../../assets/icons/checkbox-checked.svg);
+    }
+}

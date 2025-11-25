@@ -1,0 +1,50 @@
+/* ===========================================================
+   BUTTON.CSS
+   Estilos globais para botões:
+   - Reset total do estilo nativo (all: unset)
+   - Estados de hover/focus
+   - Botão primário (ação principal)
+   - Botão secundário (ação auxiliar)
+   =========================================================== */
+
+button {
+    all: unset;                /* Remove todo estilo padrão do navegador */
+    font-weight: 500;          /* Deixa o texto mais firme */
+    color: var(--text-highlight);
+    padding: .75rem 1.5rem;    /* Área de clique confortável */
+    border-radius: .5rem;      /* Bordas arredondadas */
+    cursor: pointer;           /* Mostra a mãozinha ao passar o mouse */
+
+
+    /* -------------------------------------------------------
+       1. BOTÃO PRIMÁRIO
+       Usado para ação principal (ex.: “Fazer matrícula”)
+       ------------------------------------------------------- */
+    &.btn-primary {
+        color: white;                /* Texto branco */
+        background-color: #E43A12;   /* Cor principal (laranja forte) */
+
+        /* Interações: hover e focus */
+        &:hover,
+        &:focus {
+            background-color: #F3541C; /* Laranja mais claro */
+        }
+    }
+
+
+    /* -------------------------------------------------------
+       2. BOTÃO SECUNDÁRIO
+       Usado para ações secundárias (ex.: “Salvar rascunho”)
+       ------------------------------------------------------- */
+    &.btn-secondary {
+        margin-left: auto;                 /* Empurra o botão para a direita */
+        border: 1px solid var(--text-highlight);
+
+        /* Interações: hover e focus */
+        &:hover,
+        &:focus {
+            color: #E43A12;                /* Texto fica mais forte */
+            outline: .25rem solid var(--surface-secondary); /* Anel de foco */
+        }
+    }
+}

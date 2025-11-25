@@ -1,0 +1,83 @@
+<fieldset>
+
+O elemento <fieldset> é usado para agrupar campos relacionados dentro de um formulário.
+Ele organiza visualmente o conteúdo, melhora a acessibilidade, cria seções lógicas e
+funciona junto com <legend>, que descreve o propósito daquele grupo.
+
+🚫 Quando NÃO usar
+
+Evite <fieldset> quando:
+
+O formulário é muito pequeno (2–3 campos)
+
+Você está agrupando apenas itens visuais (não semânticos)
+
+O agrupamento não faz sentido lógico
+
+=======================================================================================
+
+🔥 Quando usar?
+
+Use input-wrapper quando:
+
+✔ o formulário tem mais de 2–3 campos
+✔ você quer padronizar o layout
+✔ quiser uma estrutura clara no HTML
+✔ pretende exibir mensagens de erro ou ícones dentro do mesmo bloco
+
+🛑 Quando NÃO usar?
+
+Evite em:
+
+❌ inputs completamente isolados (ex.: botão sozinho)
+❌ estrutura sem necessidade de organização visual
+
+=======================================================================================
+
+🎯 O que é <aside>?
+
+<aside> é uma tag semântica HTML usada para representar conteúdo complementar, ou seja:
+👉 algo que não é o foco principal da página, mas agrega contexto.
+
+Ele funciona como uma “barra lateral” ou “bloco extra”.
+
+=======================================================================================
+
+&
+
+O & é uma sintaxe de CSS aninhado (nesting), hoje suportado pelos navegadores modernos — estilo SASS.
+
+O & significa “voltar ao seletor pai”.
+
+main {
+    & h1 { ... }
+}
+
+Equivalente
+main h1 { ... }
+
+
+=======================================================================================
+🧠 Explicação técnica do @import
+
+@import serve para trazer arquivos CSS externos para dentro deste arquivo.
+
+=======================================================================================
+
+🧠 Visão geral do global.css
+
+Esse arquivo define:
+
+Reset básico
+
+Variáveis globais (cores, fontes, tipografia, superfícies, strokes, semântica)
+
+Configuração base do <body>
+
+Tipos de fonte padrão
+
+Comportamento de imagens
+
+Utilitários flex (helpers para layout)
+
+Esse arquivo é a base visual da aplicação inteira.

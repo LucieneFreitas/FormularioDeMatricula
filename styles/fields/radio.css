@@ -1,0 +1,111 @@
+/* ===========================================================
+   RADIO.CSS
+   Estilização de radios customizados:
+   - Layout em grid
+   - Botões estilo “card”
+   - Ícones dinâmicos (default, hover, checked)
+   - Interações: hover, focus, checked
+   =========================================================== */
+
+
+/* -----------------------------------------------------------
+   1. Espaçamento entre label e wrapper de radios
+   O label vem antes da lista de opções. Esse margin-top
+   cria um respiro visual entre eles.
+   ----------------------------------------------------------- */
+label + .radio-wrapper {
+    margin-top: 1rem;
+}
+
+
+/* -----------------------------------------------------------
+   2. GRID DOS RADIOS
+   Distribui os cards em quantas colunas couberem.
+   auto-fit + minmax garante responsividade.
+   ----------------------------------------------------------- */
+.radio-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 1rem; /* Espaço entre os cards */
+}
+
+
+/* -----------------------------------------------------------
+   3. CARD DO RADIO (.radio-inner)
+   - Borda
+   - Alinhamento
+   - Padding
+   - Posição relativa (para ícone e input absoluto)
+   ----------------------------------------------------------- */
+.radio-inner {
+    border: 1px solid var(--stroke-default);
+    border-radius: .5rem;
+
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+
+    padding: 2rem .5rem .5rem;
+
+    position: relative; /* Necessário para posicionar input e ícone */
+
+
+/* -----------------------------------------------------------
+   3.1 O input verdadeiro do tipo radio
+   O input fica invisível, mas cobre todo o card.
+   all: unset remove todo estilo padrão.
+   ----------------------------------------------------------- */
+    & input,
+    & input:focus,
+    & input:hover {
+        all: unset;          /* Remove estilização padrão */
+        position: absolute;  /* Faz o input cobrir todo o card */
+        inset: 0;            /* Alta compatibilidade: top, right, bottom, left = 0 */
+    }
+
+
+/* -----------------------------------------------------------
+   3.2 ÍCONE DO RADIO (default)
+   É um elemento separado para trocar a imagem via CSS.
+   ----------------------------------------------------------- */
+    .radio-image {
+        background-image: url(../../assets/icons/radio-default.svg);
+        width: 1.5rem;
+        height: 1.5rem;
+
+        position: absolute;
+        top: .5rem;
+        left: .5rem;
+    }
+
+
+/* -----------------------------------------------------------
+   3.3 ESTADO DE HOVER E FOCUS
+   Quando o usuário passa o mouse OU o input recebe foco:
+   - troca borda
+   - troca o ícone
+   ----------------------------------------------------------- */
+    &:hover,
+    &:focus-within {
+        border: 1px solid var(--stroke-highlight);
+
+        & .radio-image {
+            background-image: url(../../assets/icons/radio-hover.svg);
+        }
+    }
+
+
+/* -----------------------------------------------------------
+   3.4 ESTADO CHECKED
+   :has(:checked) permite estilizar o PAI quando o input está marcado
+   (funcionalidade moderna, poderosa e elegante).
+   ----------------------------------------------------------- */
+    &:has(:checked) {
+        border: 2px solid var(--stroke-highlight);
+
+        & .radio-image {
+            background-image: url(../../assets/icons/radio-checked.svg);
+        }
+    }
+}
+

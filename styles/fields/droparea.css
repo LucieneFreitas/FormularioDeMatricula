@@ -1,0 +1,82 @@
+/* ===========================================================
+   DROPAREA.CSS
+   Estilização da área de upload (dropzone):
+   - Borda tracejada
+   - Ícone central
+   - Texto de instrução
+   - Input invisível ocupando 100% da área
+   - Estados: hover, focus
+   =========================================================== */
+
+.dropzone {
+    /* Borda tracejada padrão */
+    border: 1px dashed var(--stroke-default);
+    border-radius: .25rem;
+
+    /* Layout interno */
+    display: grid;
+    justify-items: center;     /* Centraliza ícone e texto */
+    gap: .5rem;                /* Espaço entre ícone e texto */
+
+    text-align: center;        /* Centraliza o texto */
+    padding: 1.75rem 1rem;     /* Área de clique confortável */
+
+    position: relative;        /* Necessário para input absolutizado */
+
+
+    /* -----------------------------------------------------------
+       1. INPUT (tipo file)
+       Deixa o input invisível, mas cobrindo toda a dropzone.
+       Isso permite clicar em qualquer lugar da área.
+       ----------------------------------------------------------- */
+    & input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;              /* top/right/bottom/left = 0 */
+        opacity: 0;            /* Invisível, mas funcional */
+    }
+
+
+    /* -----------------------------------------------------------
+       2. TEXTO <p>
+       Cor inicial mais neutra.
+       ----------------------------------------------------------- */
+    & p {
+        color: #A8A29E;        /* Cinza suave de instrução */
+    }
+
+
+    /* -----------------------------------------------------------
+       3. ESTADO DE HOVER ou FOCUS
+       Dispara em:
+       - :hover (mouse sobre a área)
+       - :has(input:focus) (input recebeu foco)
+       
+       Efeito:
+       - borda mais grossa e com cor de destaque
+       - fundo levemente colorido
+       - texto muda de cor
+       - ícone SVG muda de cor (path)
+       ----------------------------------------------------------- */
+    &:hover,
+    &:has(input:focus) {
+
+        /* Borda mais evidente */
+        border-width: 2px;
+        border-color: var(--stroke-highlight);
+
+        /* Fundo de leve destaque */
+        background-color: var(--surface-secondary);
+
+        /* Ajusta a cor do texto */
+        & p {
+            color: var(--text-tertiary);
+        }
+
+        /* Muda a cor do tracejado interno do SVG */
+        & svg path {
+            stroke: var(--stroke-highlight);
+        }
+    }
+}

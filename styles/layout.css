@@ -1,0 +1,72 @@
+/* ===========================================================
+   #app → Container principal que divide a página em 2 colunas
+   =========================================================== */
+
+#app {
+    display: grid;/* Usa CSS Grid para dividir a tela */
+    grid-template-columns: 51.25% 48.75%; /* Duas colunas: main (51%) + aside (48%) */
+
+    height: 100vh; /* Altura total da viewport (tela inteira) */
+    overflow: hidden; /* Impede barras de rolagem no container principal */
+}
+
+
+/* ===========================================================
+   MAIN → Lado esquerdo (formulário)
+   =========================================================== */
+
+main {
+    overflow: auto; /* Se o conteúdo passar da altura, ativa rolagem apenas no main */
+    padding: 4rem; /* Espaçamento interno */
+
+    /* Container interno do main */
+    & .main-container {
+        max-width: 33rem; /* Limita largura para não ficar gigante em telas grandes */
+        margin-left: auto; /* Cola o conteúdo à direita da coluna */
+    }
+
+    /* Botão/área de voltar */
+    & .back {
+        display: flex; /* Alinha ícone + texto lado a lado */
+        align-items: center; /* Centraliza verticalmente */
+        gap: .5rem; /* Espaço entre ícone e texto */
+        margin-bottom: 1.5rem; /* Espaço inferior */
+    }
+
+     /* Título principal */
+    & h1 {
+        font: 600 1.5rem/1.25 var(--font-family); /* Peso, tamanho e altura da linha */
+        margin-bottom: .5rem; /* Distância abaixo do título */
+    }
+}
+
+
+
+/* ===========================================================
+   ASIDE → Lado direito (conteúdo complementar)
+   =========================================================== */
+aside {
+    background-color: var(--surface-secondary);
+    padding: 4rem;
+
+    /* Container interno do aside */
+    & .aside-container {
+        max-width: 31rem; /* Limita largura */
+
+        /* Imagem principal do aside */
+        & > img {
+            margin-top: 2rem; /* Espaço acima da ilustração */
+        }
+    }
+
+    /* Título do aside */
+    & h2 {
+        font: 600 2.5rem/1.25 var(--font-family); /* Tamanho maior para destaque */
+        margin-bottom: .5rem;
+
+         /* Destaque no span dentro do h2 */
+        & span {
+            color: var(--text-highlight);
+        }
+    }
+}

@@ -1,0 +1,172 @@
+/* ===========================================================
+   INPUT.CSS
+   Estilos base para:
+   - input
+   - textarea
+   - select
+   Inclui:
+   - foco
+   - desabilitado
+   - inválido
+   - ícones customizados
+   - mensagens de erro
+   =========================================================== */
+
+
+/* -----------------------------------------------------------
+   1. ESTILO BASE DOS CAMPOS (input, textarea, select)
+   ----------------------------------------------------------- */
+input,
+textarea,
+select {
+    appearance: none;          /* Remove estilo padrão do navegador */
+    width: 100%;               /* Ocupa toda a largura do container */
+    border-radius: .5rem;      /* Borda levemente arredondada */
+    border: 1px solid var(--stroke-default);
+
+    padding: .75rem 1rem;      /* Espaço interno (conforto visual) */
+
+    font: var(--text);         /* Usa tipografia padrão definida em :root */
+}
+
+
+/* -----------------------------------------------------------
+   2. ESTILO BASE DO LABEL
+   - Fonte menor
+   - Cor secundária
+   - Sempre em display block
+   ----------------------------------------------------------- */
+label {
+    font: var(--text-sm);
+    color: var(--text-secondary);
+
+    display: block;          /* Força o label a ocupar a linha toda */
+    margin-bottom: .25rem;   /* Espaço entre label e o campo */
+}
+
+
+/* -----------------------------------------------------------
+   3. ESTADO DE FOCO (FOCUS)
+   - Destaca o campo focado
+   - Outline acessível
+   ----------------------------------------------------------- */
+input:focus,
+select:focus,
+textarea:focus,
+input[type="date"]:focus-within {
+    outline: .25rem solid var(--surface-secondary);  /* Anel externo */
+    border: .125rem solid var(--stroke-highlight);   /* Borda mais forte */
+    outline-offset: .1px;                            /* Aproxima o outline da borda */
+}
+
+
+/* -----------------------------------------------------------
+   4. INPUT TYPE DATE
+   - Customiza o ícone do calendário
+   - Esconde o ícone nativo e adiciona um SVG custom
+   ----------------------------------------------------------- */
+input[type="date"] {
+    position: relative; /* Necessário para posicionar o ícone interno */
+
+    /* Esconde o ícone padrão do calendário (Chrome/WebKit) */
+    &::-webkit-calendar-picker-indicator {
+        opacity: 0;
+    }
+
+    /* Ícone customizado de calendário (SVG) */
+    &::before {
+        content: "";
+        position: absolute;
+        background: url(../../assets/icons/calendar-03.svg) center/contain;
+        right: 1rem;
+        width: 1.25rem;
+        height: 1.25rem;
+
+        top: 50%;
+        transform: translateY(-50%); /* Centraliza verticalmente */
+    }
+}
+
+
+/* -----------------------------------------------------------
+   5. SELECT
+   - Usa ícone customizado de seta para baixo
+   ----------------------------------------------------------- */
+select {
+    background: url(../../assets/icons/arrow-down-01.svg) no-repeat calc(100% - 1rem);
+    /* A seta fica alinhada à direita com 1rem de distância da borda */
+}
+
+
+/* -----------------------------------------------------------
+   6. AJUSTE DE LAYOUT PARA A SEÇÃO DE ENDEREÇO
+   .address .flex:
+   Controle de gap entre os campos alinhados lado a lado.
+   ----------------------------------------------------------- */
+.address .flex {
+    gap: 1.25rem;
+}
+
+
+/* -----------------------------------------------------------
+   7. CAMPOS DESABILITADOS DENTRO DO WRAPPER
+   - Wrapper com disabled dentro fica com opacidade reduzida
+   - Indica visualmente que o bloco está desabilitado
+   ----------------------------------------------------------- */
+.input-wrapper:has([disabled]) {
+    opacity: .5;
+}
+
+
+/* ===========================================================
+   8. ESTILOS ESPECÍFICOS DO INPUT
+   - Desabilitado
+   - Inválido
+   - Texto auxiliar (small)
+   - Mensagem de erro (.error)
+   =========================================================== */
+input {
+    /* 8.1 Estado DESABILITADO */
+    &[disabled] {
+        background-color: var(--surface-disabled); /* Fundo de campo desabilitado */
+
+        border: 1px solid var(--stroke-default);
+        color: var(--text-primary);
+    }
+
+    /* 8.2 Estado INVÁLIDO
+       - ativado pelo HTML5 (ex: type="email" inválido)
+    */
+    &:invalid {
+        border: 0.125rem solid var(--semantic-error); /* Borda vermelha de erro */
+    }
+
+    /* 8.3 Texto de apoio logo abaixo do input (ex.: small) */
+    & + small {
+        font: var(--text-sm);
+        color: #78716C;
+
+        display: inline-block;
+        margin-top: .25rem; /* Espaço entre input e o small */
+    }
+
+    /* 8.4 Mensagem de erro vinculada a campos required */
+    &[required] + .error {
+        display: flex;
+        align-items: center;
+        gap: .25rem;
+
+        font: var(--text-sm);
+        color: var(--semantic-error);
+
+        margin-top: .25rem;
+    }
+
+    /* 8.5 Se o input estiver válido e não estiver focado:
+          esconde a mensagem de erro.
+       - Garante que a mensagem suma quando o usuário corrigir o valor.
+    */
+    &:not(:focus):valid + .error {
+        display: none;
+    }
+}

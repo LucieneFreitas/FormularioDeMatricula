@@ -1,0 +1,76 @@
+/* ===========================================================
+   FORMS.CSS
+   Estilização estrutural do formulário:
+   - Margens do <form>
+   - Layout dos fieldsets
+   - Títulos (legend)
+   - Área de ações (botões)
+   =========================================================== */
+
+
+/* -----------------------------------------------------------
+   1. IMPORT DE CAMPOS
+   fields/index.css:
+   - Estilos específicos dos inputs, selects, textareas,
+     radios, checkboxes, dropzones, etc.
+   ----------------------------------------------------------- */
+@import url(fields/index.css);
+
+
+/* -----------------------------------------------------------
+   2. FORM
+   Define o espaçamento inicial do formulário em relação ao título.
+   ----------------------------------------------------------- */
+form {
+    margin-top: 3rem; /* Distância entre o título e o início do form */
+}
+
+
+/* -----------------------------------------------------------
+   3. FIELDSET
+   Cada fieldset representa um bloco de informações:
+   - Informações da criança
+   - Endereço
+   - Responsável
+   - Opções de matrícula
+   Aqui ele vira um grid com espaçamento entre os campos.
+   ----------------------------------------------------------- */
+fieldset {
+    border: none;     /* Remove a borda padrão feia do fieldset */
+    display: grid;    /* Organiza os elementos internos em grid */
+    gap: 1.5rem;      /* Espaço vertical entre os campos internos */
+}
+
+
+/* -----------------------------------------------------------
+   4. LEGEND
+   Título de cada grupo de campos (fieldset).
+   ----------------------------------------------------------- */
+legend {
+    font: 600 1rem/1.25 var(--font-family); /* Peso, tamanho e altura da linha */
+    margin-bottom: 1.5rem;                  /* Espaço abaixo do título do grupo */
+}
+
+
+/* -----------------------------------------------------------
+   5. ESPAÇAMENTO ENTRE FIELDSETS
+   fieldset + fieldset:
+   Seleciona todo fieldset que vem imediatamente após outro fieldset.
+   Isso adiciona espaço entre blocos diferentes do formulário.
+   ----------------------------------------------------------- */
+fieldset + fieldset {
+    margin-top: 3rem; /* Distância entre um grupo de campos e o próximo */
+}
+
+
+/* -----------------------------------------------------------
+   6. ÁREA DE AÇÕES (BOTÕES)
+   .actions-wrapper:
+   Contém os botões "Salvar respostas" e "Fazer matrícula".
+   ----------------------------------------------------------- */
+.actions-wrapper {
+    margin-top: 3rem; /* Espaço entre o último campo e os botões */
+    
+    display: flex;    /* Coloca os botões lado a lado */
+    gap: 1rem;        /* Espaço horizontal entre os botões */
+}
